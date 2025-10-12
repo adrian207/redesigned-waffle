@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 #Requires -Modules ActiveDirectory
 #Requires -RunAsAdministrator
 
@@ -1636,12 +1636,23 @@ if ($TargetDCs.Count -eq 0) {
 Write-RepairLog "Target Domain Controllers: $($TargetDCs -join ', ')" -Level "INFO"
 
 # ================================================================================================
+# MAIN SCRIPT EXECUTION
+# ================================================================================================
+
+try {
+    Write-Host "=== ACTIVE DIRECTORY REPLICATION REPAIR TOOL ===" -ForegroundColor Cyan
+    Write-Host "Domain: $DomainName" -ForegroundColor White
+    Write-Host "Target DCs: $($TargetDCs -join ', ')" -ForegroundColor White
+    Write-Host "Auto Repair: $AutoRepair" -ForegroundColor White
+    Write-Host ""
+
+# ================================================================================================
 # PHASE 1: INITIAL DIAGNOSIS
 # ================================================================================================
 # Comprehensive analysis of current replication status across all target domain controllers
 # Identifies both active failures and stale replication conditions for repair planning
 
-Write-Host "`n=== PHASE 1: INITIAL DIAGNOSIS ===" -ForegroundColor Yellow
+    Write-Host "`n=== PHASE 1: INITIAL DIAGNOSIS ===" -ForegroundColor Yellow
 
 # Execute detailed replication status analysis
 Write-RepairLog "Initiating comprehensive replication analysis across $($TargetDCs.Count) domain controllers" -Level "INFO"
@@ -1815,6 +1826,12 @@ Write-Host "Run these commands for deeper investigation:" -ForegroundColor White
 Write-Host "  repadmin /showrepl * /csv > replication-status.csv" -ForegroundColor Gray
 Write-Host "  repadmin /replsummary" -ForegroundColor Gray
 Write-Host "  dcdiag /test:replications /v" -ForegroundColor Gray
+}
+catch {
+    Write-Host "Fatal error during replication repair: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Stack trace: $($_.ScriptStackTrace)" -ForegroundColor Red
+    exit 1
+}
 
 # ================================================================================================
 # COMPREHENSIVE USAGE EXAMPLES AND SCENARIOS
@@ -2011,3 +2028,10 @@ Compliance Documentation:
 - Automated report generation for compliance reviews
 
 #>
+}
+}
+}
+}
+}
+}
+}
