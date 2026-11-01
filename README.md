@@ -1,5 +1,7 @@
 # Enhanced ACL Backup and Restore Tool
 
+> **Active Directory replication:** the replication diagnosis and repair scripts that used to be here are now maintained in [AD-Replication-Manager](https://github.com/adrian207/AD-Replication-Manager).
+
 A high-performance, secure Python script for backing up and restoring POSIX and NFSv4 ACLs on Linux systems. This tool provides enterprise-grade features including parallel processing, compression, verification, and comprehensive error handling.
 
 ## 🚀 Features
