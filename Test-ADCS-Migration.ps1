@@ -44,10 +44,8 @@ param(
     [string]$BackupPath,
     
     [Parameter(Mandatory = $false)]
-    [switch]$SimulateOnly,
-    
-    [Parameter(Mandatory = $false)]
-    [switch]$Verbose
+    [switch]$SimulateOnly
+    # -Verbose comes with [CmdletBinding()]; declaring it again stops the script from loading
 )
 
 # Set error action preference
